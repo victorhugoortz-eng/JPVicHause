@@ -5,196 +5,425 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mi casa en Osaka</title>
-<style>body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px 60px;color:#222;line-height:1.55;background:#fbfaf7}
-header{text-align:center;padding:28px 0 8px} header h1{font-size:2.2em;margin:0} header p{color:#666;margin:6px 0}
-.card{background:#fff;border:1px solid #ece9e2;border-radius:12px;padding:16px 20px;margin:16px 0}
-.card h3{margin:0 0 8px;font-size:1.05em} .jp{font-size:1.2em} table{border-collapse:collapse;width:100%} td,th{padding:5px 8px;border-bottom:1px solid #f0ede6;vertical-align:top;text-align:left} td:first-child{color:#555}
-.num td:not(:first-child),.num th:not(:first-child){text-align:right;white-space:nowrap} th{font-size:.85em;color:#777;font-weight:600} tr.tot td{font-weight:700;border-top:2px solid #ddd}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
-figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #ece9e2} img,video{width:100%;height:auto;display:block;max-width:100%} video{background:#111} figcaption{padding:6px 10px;font-size:.88em;color:#555}
-.plan{max-width:420px;margin:0 auto;display:block;border-radius:10px;border:1px solid #ece9e2} h2{margin-top:36px;border-bottom:2px solid #e2ddd2;padding-bottom:4px}
-a{color:#0b57d0} .btn{display:inline-block;margin-top:8px;background:#0b57d0;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px} .note{font-size:.85em;color:#777;margin:8px 0 0} .scroll{overflow-x:auto}
-.badge{display:inline-block;font-size:.75em;background:#fde8e8;color:#b42318;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}</style>
+<meta name="description" content="Casa japonesa tradicional en Higashiosaka, cerca de la estación Higashi-Hanazono. Fotos, videos y cómo llegar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mi casa en Osaka">
+<meta property="og:description" content="Casa japonesa tradicional en Higashiosaka, cerca de la estación Higashi-Hanazono (línea Kintetsu Nara). Fotos, videos y cómo llegar.">
+<meta property="og:image" content="https://victorhugoortz-eng.github.io/JPVicHause/img/fachada-puerta-cafe.jpg">
+<meta property="og:image:alt" content="Fachada: la puerta café es la entrada">
+<meta property="og:url" content="https://victorhugoortz-eng.github.io/JPVicHause/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mi casa en Osaka">
+<meta name="twitter:description" content="Casa japonesa tradicional en Higashiosaka, cerca de la estación Higashi-Hanazono.">
+<meta name="twitter:image" content="https://victorhugoortz-eng.github.io/JPVicHause/img/fachada-puerta-cafe.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f1e8;
+  --paper:#fffdf9;
+  --ink:#2a241c;
+  --muted:#6d6458;
+  --line:#e6dccb;
+  --accent:#b5522a;
+  --accent-ink:#fff;
+  --chip:#efe6d8;
+  --shadow:0 10px 30px rgba(70,48,24,.08);
+  --radius:16px;
+  --nav:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,"Hiragino Sans","Noto Sans JP",Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, #fff8ee 0%, transparent 60%),
+    var(--bg);
+  line-height:1.55;
+}
+img,video{max-width:100%;height:auto;display:block}
+a{color:#0b57d0}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:40}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;
+  background:rgba(246,241,232,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand strong{display:block;font-size:1rem;line-height:1.2}
+.brand span{display:block;color:var(--muted);font-size:.78rem}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;
+  position:sticky;top:57px;z-index:19;
+  background:rgba(246,241,232,.94);
+  border-bottom:1px solid var(--line);
+  -webkit-overflow-scrolling:touch;
+}
+.chips a,.side a{
+  flex:0 0 auto;
+  text-decoration:none;
+  color:var(--ink);
+  background:var(--chip);
+  border:1px solid transparent;
+  border-radius:999px;
+  padding:10px 14px;
+  font-size:.92rem;
+  min-height:44px;
+  display:inline-flex;align-items:center;
+}
+.chips a[aria-current="true"],.side a[aria-current="true"]{
+  background:var(--accent);color:#fff;
+}
+.layout{display:block}
+.side{display:none}
+main{padding:8px 16px 96px;max-width:760px;margin:0 auto}
+.hero{padding:18px 0 8px}
+.hero h1{font-size:clamp(1.8rem,6vw,2.6rem);margin:0 0 6px;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted)}
+section{scroll-margin-top:120px;margin-top:28px}
+h2{margin:0 0 12px;font-size:1.35rem;letter-spacing:-.02em}
+h3{margin:0 0 8px;font-size:1.05rem}
+.card,.fact,.route,.place,.note-box{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card{padding:16px 18px;margin:12px 0}
+.lead{margin:0}
+.facts{display:grid;gap:10px}
+.fact{padding:14px 14px 12px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start}
+.fact .ico{width:42px;height:42px;border-radius:12px;background:#f3e6d6;display:grid;place-items:center;font-size:1.2rem}
+.fact b{display:block;font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fact span{display:block}
+.plan-wrap{margin-top:14px}
+.plan{width:100%;max-width:420px;margin:0 auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.map-card{overflow:hidden}
+.map-card iframe{width:100%;height:280px;border:0;display:block;background:#e7eef2}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 16px;border-radius:12px;
+  background:var(--accent);color:#fff;text-decoration:none;border:0;
+  font-size:1rem;cursor:pointer;
+}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.routes,.places{display:grid;gap:10px}
+.route,.place{padding:14px 16px}
+.route header,.place header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.route h3,.place h3{margin:0}
+.time{color:var(--accent);font-weight:700;white-space:nowrap}
+.route p,.place p{margin:6px 0 0;color:#3d362c}
+.muted{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+figure{margin:0;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;cursor:zoom-in}
+figcaption{padding:8px 12px;font-size:.9em;color:#555}
+video{width:100%;background:#111}
+.practical{display:grid;gap:10px}
+.lock input{
+  flex:1;min-width:140px;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:1em;min-height:44px
+}
+.lock form{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:.85em;color:#777;margin:8px 0 0}
+.footer{margin-top:40px;text-align:center;color:#8a8176}
+#arriba{
+  position:fixed;right:16px;bottom:16px;z-index:25;
+  width:48px;height:48px;border-radius:50%;border:0;
+  background:var(--accent);color:#fff;font-size:1.2rem;
+  box-shadow:var(--shadow);cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#arriba.show{opacity:1;pointer-events:auto}
+.lb{
+  position:fixed;inset:0;background:rgba(16,12,8,.92);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:56px 12px 72px;
+}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb .cap{position:absolute;left:16px;right:16px;bottom:18px;color:#fff;text-align:center}
+.lb button{
+  position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;
+  width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer
+}
+.lb .x{top:12px;right:12px}
+.lb .prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb .next{right:10px;top:50%;transform:translateY(-50%)}
+@media (min-width:720px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts,.practical{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map-card iframe{height:340px}
+}
+@media (min-width:980px){
+  .chips{display:none}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1280px;margin:0 auto;padding:24px 28px 60px}
+  .side{
+    display:block;position:sticky;top:84px;align-self:start;
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .side p{margin:0 8px 10px;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  .side nav{display:grid;gap:6px}
+  .side a{border-radius:12px;width:100%}
+  main{padding:0;max-width:none;margin:0}
+  section{scroll-margin-top:96px}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+  .routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{padding-top:4px}
+}
+</style>
 </head>
 <body>
-<header>
-<h1>🏠 Mi casa en Osaka</h1>
-<p>Higashiosaka, Osaka, Japón · Octubre de 2026</p>
+<a class="skip" href="#ubicacion">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#inicio">
+    <img src="favicon-32.png" alt="">
+    <span><strong>Mi casa en Osaka</strong><span>Higashiosaka · guía práctica</span></span>
+  </a>
 </header>
-<div class="card">
-<h3>📍 Ubicación</h3>Higashiosaka, Osaka, Japón · a unos 20 minutos en tren de Namba</div>
-<div class="card">
-<h3>🏡 La casa</h3>
-<table>
-<tr>
-<td>Tipo</td>
-<td>Casa japonesa tradicional (長屋), madera, techo de teja, 2 pisos</td>
-</tr>
-<tr>
-<td>Distribución</td>
-<td>4DK: cocina, 4 cuartos de tatami (6, 3, 6 y 4.5 tatamis), baño japonés (furo), WC y 2 balcones</td>
-</tr>
-<tr>
-<td>Superficie</td>
-<td>~50 m² construidos en 2 pisos · terreno de 45 m²</td>
-</tr>
-<tr>
-<td>Construcción</td>
-<td>1969 aprox.</td>
-</tr>
-<tr>
-<td>Ubicación</td>
-<td>Higashiosaka, a ~25 min de Namba (Osaka) · estación Higashi-Hanazono (東花園), línea Kintetsu Nara</td>
-</tr>
-</table>
+<nav class="chips" aria-label="Secciones">
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#casa">La casa</a>
+  <a href="#fotos">Fotos</a>
+  <a href="#videos">Videos</a>
+  <a href="#llegar">Cómo llegar</a>
+  <a href="#alrededores">Alrededores</a>
+</nav>
+<div class="layout">
+  <aside class="side">
+    <p>Ir a</p>
+    <nav aria-label="Secciones de escritorio">
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#casa">La casa</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#videos">Videos</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#alrededores">Alrededores</a>
+      <a href="#privado">Información privada</a>
+    </nav>
+  </aside>
+  <main id="inicio">
+    <div class="hero">
+      <h1>🏠 Mi casa en Osaka</h1>
+      <p>Higashiosaka, Osaka, Japón · Octubre de 2026</p>
+    </div>
+
+    <section id="ubicacion">
+      <h2>Ubicación</h2>
+      <div class="split">
+        <div class="card">
+          <h3>📍 Ubicación</h3>
+          <p class="lead">Higashiosaka, Osaka, Japón · a unos 20 minutos en tren de Namba</p>
+          <p class="muted">El mapa muestra solo la estación Higashi-Hanazono (東花園駅), línea Kintetsu Nara. La dirección exacta de la casa no se publica en esta página.</p>
+        </div>
+        <div class="card map-card">
+          <!--
+            MAPA PÚBLICO: centrado en la estación Higashi-Hanazono (nivel estación / barrio).
+            No poner aquí la dirección exacta ni las coordenadas de la casa.
+            Cuando se quiera mostrar la dirección exacta, solo en un contexto privado:
+            1) cambiar el parámetro q= de este iframe
+            2) cambiar el href del botón "Abrir en Google Maps"
+            Dirección exacta de la casa: [PENDIENTE — no publicar en esta página]
+          -->
+          <iframe title="Mapa de la estación Higashi-Hanazono" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Higashi-Hanazono%20Station%20Higashiosaka&amp;z=15&amp;output=embed"></iframe>
+          <div class="map-actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Higashi-Hanazono+Station+Higashiosaka" target="_blank" rel="noopener">Abrir en Google Maps</a>
+            <a class="btn secondary" href="https://www.openstreetmap.org/search?query=Higashi-Hanazono%20Station" target="_blank" rel="noopener">Ver en OpenStreetMap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="casa">
+      <h2>La casa</h2>
+      <div class="card">
+        <h3>🏡 La casa</h3>
+        <div class="facts">
+          <div class="fact"><div class="ico" aria-hidden="true">🏯</div><div><b>Tipo</b><span>Casa japonesa tradicional (長屋), madera, techo de teja, 2 pisos</span></div></div>
+          <div class="fact"><div class="ico" aria-hidden="true">🛏️</div><div><b>Distribución</b><span>4DK: cocina, 4 cuartos de tatami (6, 3, 6 y 4.5 tatamis), baño japonés (furo), WC y 2 balcones</span></div></div>
+          <div class="fact"><div class="ico" aria-hidden="true">📐</div><div><b>Superficie</b><span>~50 m² construidos en 2 pisos · terreno de 45 m²</span></div></div>
+          <div class="fact"><div class="ico" aria-hidden="true">📅</div><div><b>Construcción</b><span>1969 aprox.</span></div></div>
+          <div class="fact"><div class="ico" aria-hidden="true">🚉</div><div><b>Ubicación</b><span>Higashiosaka, a ~25 min de Namba (Osaka) · estación Higashi-Hanazono (東花園), línea Kintetsu Nara</span></div></div>
+        </div>
+      </div>
+      <div class="practical">
+        <div class="fact"><div class="ico" aria-hidden="true">🕒</div><div><b>Zona horaria</b><span>JST (UTC+9). Japón no cambia la hora en verano.</span></div></div>
+        <div class="fact"><div class="ico" aria-hidden="true">🔌</div><div><b>Enchufes</b><span>Tipo A, 100 V. En Osaka la frecuencia es 60 Hz.</span></div></div>
+        <div class="fact"><div class="ico" aria-hidden="true">🚓</div><div><b>Emergencias</b><span>Policía 110 · Bomberos y ambulancia 119</span></div></div>
+        <div class="fact"><div class="ico" aria-hidden="true">💳</div><div><b>Transporte</b><span>La tarjeta ICOCA sirve en JR y en Kintetsu. También hay apps de rutas.</span></div></div>
+      </div>
+      <div class="plan-wrap">
+        <h2>Plano</h2>
+        <img class="plan gallery-img" src="img/plano.jpg" alt="Plano de la casa" width="750" height="1334" decoding="async">
+      </div>
+    </section>
+
+    <section id="fotos">
+      <h2>Fotos</h2>
+      <p class="muted">Toca o haz clic en una foto para verla en grande.</p>
+      <h2>Exterior y vecindario</h2>
+      <div class="grid">
+        <figure><img class="gallery-img" src="img/fachada-puerta-cafe.jpg" alt="Fachada: la puerta café es la entrada" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Fachada: la puerta café es la entrada</figcaption></figure>
+        <figure><img class="gallery-img" src="img/fachada-balcon.jpg" alt="Fachada y balcón" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Fachada y balcón</figcaption></figure>
+        <figure><img class="gallery-img" src="img/entrada-pasillo.jpg" alt="Entrada y pasillo lateral" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Entrada y pasillo lateral</figcaption></figure>
+        <figure><img class="gallery-img" src="img/la-calle.jpg" alt="La calle" width="825" height="1100" loading="lazy" decoding="async"><figcaption>La calle</figcaption></figure>
+        <figure><img class="gallery-img" src="img/la-calle-otro-lado.jpg" alt="La calle hacia el otro lado" width="825" height="1100" loading="lazy" decoding="async"><figcaption>La calle hacia el otro lado</figcaption></figure>
+        <figure><img class="gallery-img" src="img/avenida-cercana.jpg" alt="Avenida cercana" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Avenida cercana</figcaption></figure>
+        <figure><img class="gallery-img" src="img/supermercado-life.jpg" alt="Supermercado Life, a unos pasos" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Supermercado Life, a unos pasos</figcaption></figure>
+        <figure><img class="gallery-img" src="img/terreno-abierto.jpg" alt="Terreno abierto detrás de la casa" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Terreno abierto detrás de la casa</figcaption></figure>
+        <figure><img class="gallery-img" src="img/vista-balcon-atras.jpg" alt="Vista desde el balcón de atrás" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Vista desde el balcón de atrás</figcaption></figure>
+      </div>
+      <h2>Planta baja</h2>
+      <div class="grid">
+        <figure><img class="gallery-img" src="img/genkan.jpg" alt="Genkan (entrada)" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Genkan (entrada)</figcaption></figure>
+        <figure><img class="gallery-img" src="img/recibidor-3-tatamis.jpg" alt="Recibidor de 3 tatamis" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Recibidor de 3 tatamis</figcaption></figure>
+        <figure><img class="gallery-img" src="img/recibidor-escalera.jpg" alt="Recibidor y escalera" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Recibidor y escalera</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-6-tatamis-cocina.jpg" alt="Cuarto de 6 tatamis, hacia la cocina" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cuarto de 6 tatamis, hacia la cocina</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-6-tatamis.jpg" alt="Cuarto de 6 tatamis" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cuarto de 6 tatamis</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-tatami-fusuma.jpg" alt="Cuarto de tatami con fusuma" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cuarto de tatami con fusuma</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cocina.jpg" alt="Cocina" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cocina</figcaption></figure>
+        <figure><img class="gallery-img" src="img/bano-japones.jpg" alt="Baño japonés (furo)" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Baño japonés (furo)</figcaption></figure>
+        <figure><img class="gallery-img" src="img/wc.jpg" alt="WC" width="825" height="1100" loading="lazy" decoding="async"><figcaption>WC</figcaption></figure>
+        <figure><img class="gallery-img" src="img/lavabo.jpg" alt="Lavabo" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Lavabo</figcaption></figure>
+      </div>
+      <h2>Planta alta</h2>
+      <div class="grid">
+        <figure><img class="gallery-img" src="img/cuartos-segundo-piso.jpg" alt="Cuartos del segundo piso" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cuartos del segundo piso</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-6-tatamis-planta-alta.jpg" alt="Cuarto de 6 tatamis" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Cuarto de 6 tatamis</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-closet-oshiire.jpg" alt="Cuarto con closet (oshiire)" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Cuarto con closet (oshiire)</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-4-5-tatamis.jpg" alt="Cuarto de 4.5 tatamis" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Cuarto de 4.5 tatamis</figcaption></figure>
+        <figure><img class="gallery-img" src="img/cuarto-tatami.jpg" alt="Cuarto de tatami" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Cuarto de tatami</figcaption></figure>
+        <figure><img class="gallery-img" src="img/balcon-delantero.jpg" alt="Balcón delantero" width="825" height="1100" loading="lazy" decoding="async"><figcaption>Balcón delantero</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <div class="grid">
+        <figure>
+          <video controls playsinline webkit-playsinline preload="none" poster="img/video-1.jpg" width="360" height="640" src="video/video-1.mp4" aria-label="Video 1"></video>
+          <figcaption>Video 1</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline webkit-playsinline preload="none" poster="img/video-2.jpg" width="360" height="640" src="video/video-2.mp4" aria-label="Video 2"></video>
+          <figcaption>Video 2</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline webkit-playsinline preload="none" poster="img/video-3.jpg" width="356" height="640" src="video/video-3.mp4" aria-label="Video 3"></video>
+          <figcaption>Video 3</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline webkit-playsinline preload="none" poster="img/recorrido.jpg" width="360" height="640" src="video/recorrido.mp4" aria-label="Recorrido"></video>
+          <figcaption>Recorrido</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="llegar">
+      <h2>Cómo llegar</h2>
+      <p class="muted">Tiempos aproximados hasta la estación Higashi-Hanazono (A12). Dependen del tren, la espera y el día. En esta estación paran los trenes 普通 (local), 区間準急 y 準急. Los 急行 y 快速急行 solo paran a veces; el 特急 no para. Confirma en el andén o en una app.</p>
+      <div class="routes">
+        <article class="route">
+          <header><h3>Namba</h3><span class="time">~20–25 min</span></header>
+          <p>Tren directo de Kintetsu desde Osaka-Namba (A01), línea Nara, sin transbordo. Un local de día laborable tarda unos 21 minutos.</p>
+        </article>
+        <article class="route">
+          <header><h3>Osaka / Umeda</h3><span class="time">~40–50 min</span></header>
+          <p>JR Osaka Loop Line hasta Tsuruhashi (~15–17 min). Transbordo de unos 3–4 min a Kintetsu y sigue hacia Nara hasta Higashi-Hanazono (~15 min).</p>
+        </article>
+        <article class="route">
+          <header><h3>Shin-Osaka</h3><span class="time">~45–55 min</span></header>
+          <p>JR Osaka Higashi Line hasta JR Kawachi-Eiwa (~24 min). Camina a la estación Kintetsu Kawachi-Eiwa (A07), que está al lado pero no está conectada, y toma un local hacia Nara: 5 paradas hasta Higashi-Hanazono.</p>
+        </article>
+        <article class="route">
+          <header><h3>Aeropuerto de Kansai (KIX)</h3><span class="time">~75–95 min</span></header>
+          <p>Nankai hasta Namba: Rapi:t unos 34–40 min o Airport Express unos 43–45 min. Camina unos 10 min por el pasaje subterráneo hasta Kintetsu Osaka-Namba y sigue el tren directo.</p>
+        </article>
+        <article class="route">
+          <header><h3>Aeropuerto de Itami</h3><span class="time">~70–85 min</span></header>
+          <p>Limusina del aeropuerto hasta Namba, unos 30–35 min. Luego el mismo transbordo a pie hacia Kintetsu Osaka-Namba y el tren a Higashi-Hanazono. También hay limusina a Umeda en unos 25–30 min, y desde ahí el camino de Osaka/Umeda.</p>
+        </article>
+        <article class="route">
+          <header><h3>Kioto</h3><span class="time">~75–90 min</span></header>
+          <p>Kintetsu Kyoto Line desde la estación Kintetsu de Kioto hasta Yamato-Saidaiji (~40 min en express). Transbordo a la línea Nara en sentido Osaka-Namba: un local tarda unos 29 min hasta Higashi-Hanazono.</p>
+        </article>
+        <article class="route">
+          <header><h3>Nara</h3><span class="time">~35 min</span></header>
+          <p>Desde Kintetsu-Nara (A28), línea Nara en sentido Osaka-Namba. Un local tarda unos 34–35 min. Revisa que el tren pare en 東花園.</p>
+        </article>
+      </div>
+      <div class="card">
+        <h3>Tarjeta y apps</h3>
+        <p>ICOCA se puede usar en JR West, Nankai y Kintetsu. Cárgala antes de pasar el torniquete. Apps útiles: Google Maps, Japan Transit Planner (Jorudan) y el buscador de rutas de Kintetsu.</p>
+        <p class="muted">Fuentes de los tiempos: horarios de Kintetsu, página de trenes del aeropuerto de Kansai, guía de acceso de Kintetsu desde KIX, limusinas Hankyu/Hanshin y la guía de transbordo de Tsuruhashi.</p>
+      </div>
+    </section>
+
+    <section id="alrededores">
+      <h2>Alrededores</h2>
+      <p class="muted">Lugares reales cerca de la estación Higashi-Hanazono, no de la puerta de la casa. Los horarios pueden cambiar.</p>
+      <div class="places">
+        <article class="place">
+          <header><h3>Estadio de rugby Hanazono</h3></header>
+          <p>東大阪市花園ラグビー場. Desde la estación, salida norte, unos 8–10 minutos a pie. Es la sede histórica del rugby escolar japonés.</p>
+        </article>
+        <article class="place">
+          <header><h3>Parque central de Hanazono</h3></header>
+          <p>花園中央公園, al noreste de la estación, unos 800 m o 12 minutos a pie. Incluye el estadio de rugby, el planetario Dream 21 y zonas de juego.</p>
+        </article>
+        <article class="place">
+          <header><h3>Supermercado Life</h3></header>
+          <p>En las fotos aparece un Life a unos pasos. Cerca de la estación hay dos tiendas oficiales: Life 玉串店, unos 10 min a pie hacia el sur, y Life 花園中央公園店, unos 12 min desde la salida norte.</p>
+        </article>
+        <article class="place">
+          <header><h3>Konbini junto a la estación</h3></header>
+          <p>Kintetsu indica que la estación tiene tienda de conveniencia. En el entorno de Higashi-Hanazono hay FamilyMart 東花園駅前店, Lawson 東大阪花園東町店 y Seven-Eleven 東大阪花園東町2丁目店.</p>
+        </article>
+        <article class="place">
+          <header><h3>Servicios de la estación</h3></header>
+          <p>La ficha oficial de Higashi-Hanazono (A12) lista ascensor, escalera mecánica, baño accesible, cajeros, consignas y parada de taxi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="privado">
+      <h2>🔒 Información privada</h2>
+      <div class="card lock" id="lockbox">
+        <p style="margin-top:0">Dirección exacta, datos legales y costos de la compra. Ingresa la clave para verlos.</p>
+        <form id="f">
+          <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave">
+          <button class="btn" type="submit">Desbloquear</button>
+        </form>
+        <p id="msg" class="note"></p>
+      </div>
+      <div id="private"></div>
+    </section>
+
+    <p class="footer">おめでとう、ビクトルさん。¡Bienvenido a casa! 🇯🇵</p>
+  </main>
 </div>
-<h2>Plano</h2>
-<img class="plan" src="img/plano.jpg" alt="Plano de la casa" width="750" height="1334" decoding="async">
-<h2>Exterior y vecindario</h2>
-<div class="grid">
-<figure>
-<img src="img/fachada-puerta-cafe.jpg" alt="Fachada: la puerta café es la entrada" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Fachada: la puerta café es la entrada</figcaption>
-</figure>
-<figure>
-<img src="img/fachada-balcon.jpg" alt="Fachada y balcón" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Fachada y balcón</figcaption>
-</figure>
-<figure>
-<img src="img/entrada-pasillo.jpg" alt="Entrada y pasillo lateral" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Entrada y pasillo lateral</figcaption>
-</figure>
-<figure>
-<img src="img/la-calle.jpg" alt="La calle" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>La calle</figcaption>
-</figure>
-<figure>
-<img src="img/la-calle-otro-lado.jpg" alt="La calle hacia el otro lado" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>La calle hacia el otro lado</figcaption>
-</figure>
-<figure>
-<img src="img/avenida-cercana.jpg" alt="Avenida cercana" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Avenida cercana</figcaption>
-</figure>
-<figure>
-<img src="img/supermercado-life.jpg" alt="Supermercado Life, a unos pasos" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Supermercado Life, a unos pasos</figcaption>
-</figure>
-<figure>
-<img src="img/terreno-abierto.jpg" alt="Terreno abierto detrás de la casa" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Terreno abierto detrás de la casa</figcaption>
-</figure>
-<figure>
-<img src="img/vista-balcon-atras.jpg" alt="Vista desde el balcón de atrás" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Vista desde el balcón de atrás</figcaption>
-</figure>
+
+<button id="arriba" type="button" aria-label="Volver arriba">↑</button>
+
+<div class="lb" id="lb" hidden>
+  <button class="x" type="button" aria-label="Cerrar">×</button>
+  <button class="prev" type="button" aria-label="Foto anterior">‹</button>
+  <img alt="">
+  <button class="next" type="button" aria-label="Foto siguiente">›</button>
+  <p class="cap"></p>
 </div>
-<h2>Planta baja</h2>
-<div class="grid">
-<figure>
-<img src="img/genkan.jpg" alt="Genkan (entrada)" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Genkan (entrada)</figcaption>
-</figure>
-<figure>
-<img src="img/recibidor-3-tatamis.jpg" alt="Recibidor de 3 tatamis" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Recibidor de 3 tatamis</figcaption>
-</figure>
-<figure>
-<img src="img/recibidor-escalera.jpg" alt="Recibidor y escalera" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Recibidor y escalera</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-6-tatamis-cocina.jpg" alt="Cuarto de 6 tatamis, hacia la cocina" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cuarto de 6 tatamis, hacia la cocina</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-6-tatamis.jpg" alt="Cuarto de 6 tatamis" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cuarto de 6 tatamis</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-tatami-fusuma.jpg" alt="Cuarto de tatami con fusuma" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cuarto de tatami con fusuma</figcaption>
-</figure>
-<figure>
-<img src="img/cocina.jpg" alt="Cocina" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cocina</figcaption>
-</figure>
-<figure>
-<img src="img/bano-japones.jpg" alt="Baño japonés (furo)" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Baño japonés (furo)</figcaption>
-</figure>
-<figure>
-<img src="img/wc.jpg" alt="WC" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>WC</figcaption>
-</figure>
-<figure>
-<img src="img/lavabo.jpg" alt="Lavabo" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Lavabo</figcaption>
-</figure>
-</div>
-<h2>Planta alta</h2>
-<div class="grid">
-<figure>
-<img src="img/cuartos-segundo-piso.jpg" alt="Cuartos del segundo piso" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cuartos del segundo piso</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-6-tatamis-planta-alta.jpg" alt="Cuarto de 6 tatamis" width="1100" height="825" loading="lazy" decoding="async">
-<figcaption>Cuarto de 6 tatamis</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-closet-oshiire.jpg" alt="Cuarto con closet (oshiire)" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Cuarto con closet (oshiire)</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-4-5-tatamis.jpg" alt="Cuarto de 4.5 tatamis" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Cuarto de 4.5 tatamis</figcaption>
-</figure>
-<figure>
-<img src="img/cuarto-tatami.jpg" alt="Cuarto de tatami" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Cuarto de tatami</figcaption>
-</figure>
-<figure>
-<img src="img/balcon-delantero.jpg" alt="Balcón delantero" width="825" height="1100" loading="lazy" decoding="async">
-<figcaption>Balcón delantero</figcaption>
-</figure>
-</div>
-<h2>Videos</h2>
-<div class="grid">
-<figure>
-<video controls playsinline webkit-playsinline preload="none" poster="img/video-1.jpg" width="360" height="640" src="video/video-1.mp4" aria-label="Video 1">
-</video>
-<figcaption>Video 1</figcaption>
-</figure>
-<figure>
-<video controls playsinline webkit-playsinline preload="none" poster="img/video-2.jpg" width="360" height="640" src="video/video-2.mp4" aria-label="Video 2">
-</video>
-<figcaption>Video 2</figcaption>
-</figure>
-<figure>
-<video controls playsinline webkit-playsinline preload="none" poster="img/video-3.jpg" width="356" height="640" src="video/video-3.mp4" aria-label="Video 3">
-</video>
-<figcaption>Video 3</figcaption>
-</figure>
-<figure>
-<video controls playsinline webkit-playsinline preload="none" poster="img/recorrido.jpg" width="360" height="640" src="video/recorrido.mp4" aria-label="Recorrido">
-</video>
-<figcaption>Recorrido</figcaption>
-</figure>
-</div>
-<h2>🔒 Información privada</h2>
-<div class="card" id="lockbox">
-<p style="margin-top:0">Dirección exacta, datos legales y costos de la compra. Ingresa la clave para verlos.</p>
-<form id="f" style="display:flex;gap:8px;flex-wrap:wrap">
-<input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave" style="flex:1;min-width:140px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:1em">
-<button class="btn" style="margin:0;border:0;cursor:pointer;font-size:1em">Desbloquear</button>
-</form>
-<p id="msg" class="note">
-</p>
-</div>
-<div id="private">
-</div>
+
 <script>
 const S="d9vgkAhwFbj4IGjRb0vDsA==",I="Yoxb4OFI3sjlKG+N",C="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",N=600000;
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -205,6 +434,58 @@ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(I)},k,d(C));
 document.getElementById('private').innerHTML=new TextDecoder().decode(p);document.getElementById('lockbox').style.display='none';}
 catch(err){m.textContent='Clave incorrecta';}});
 </script>
-<p style="text-align:center;color:#999;margin-top:40px">おめでとう、ビクトルさん。¡Bienvenido a casa! 🇯🇵</p>
+<script>
+(function(){
+  const links=[...document.querySelectorAll('.chips a, .side a')];
+  const ids=['ubicacion','casa','fotos','videos','llegar','alrededores','privado'];
+  const setActive=()=>{
+    let current=ids[0];
+    for(const id of ids){
+      const el=document.getElementById(id);
+      if(el && el.getBoundingClientRect().top<160) current=id;
+    }
+    links.forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+current ? 'true':'false'));
+  };
+  document.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+
+  const topBtn=document.getElementById('arriba');
+  const onScroll=()=>topBtn.classList.toggle('show', window.scrollY>500);
+  document.addEventListener('scroll', onScroll, {passive:true});
+  topBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  const images=[...document.querySelectorAll('.gallery-img')];
+  const lb=document.getElementById('lb');
+  const lbImg=lb.querySelector('img');
+  const lbCap=lb.querySelector('.cap');
+  let idx=0, startX=0;
+  function show(i){
+    idx=(i+images.length)%images.length;
+    const img=images[idx];
+    lbImg.src=img.currentSrc||img.src;
+    lbImg.alt=img.alt||'';
+    const fig=img.closest('figure');
+    lbCap.textContent=fig? (fig.querySelector('figcaption')?.textContent||img.alt) : (img.alt||'');
+  }
+  function open(i){show(i); lb.hidden=false; lb.classList.add('open'); document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open'); lb.hidden=true; document.body.style.overflow='';}
+  images.forEach((img,i)=>img.addEventListener('click', ()=>open(i)));
+  lb.querySelector('.x').addEventListener('click', close);
+  lb.querySelector('.prev').addEventListener('click', ()=>show(idx-1));
+  lb.querySelector('.next').addEventListener('click', ()=>show(idx+1));
+  lb.addEventListener('click', e=>{if(e.target===lb) close();});
+  document.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') show(idx-1);
+    if(e.key==='ArrowRight') show(idx+1);
+  });
+  lb.addEventListener('touchstart', e=>{startX=e.changedTouches[0].clientX;}, {passive:true});
+  lb.addEventListener('touchend', e=>{
+    const dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>40) show(idx+(dx<0?1:-1));
+  }, {passive:true});
+})();
+</script>
 </body>
 </html>
